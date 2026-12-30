@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nights — will this booking hold?</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" data-i18n="mark">Nights</span>
+    <span class="sub" data-i18n="sub">Cancellation risk for a booking, before the guest arrives</span>
+  </div>
+  <span class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="ar">العربية</button></span>
+  <div class="source" data-i18n="source">119,390 real bookings · trained on 2015–2016 · tested on 2017</div>
+</header>
+
+<main>
+  <section class="form">
+    <h2 data-i18n="form_h">The booking</h2>
+    <div class="grid">
+      <label><span data-i18n="f_hotel">Hotel</span>
+        <select id="hotel"></select></label>
+      <label><span data-i18n="f_month">Arrival month</span>
+        <select id="month"></select></label>
+      <label><span data-i18n="f_lead">Booked ahead, days</span>
+        <input id="lead_time" type="number" min="0" max="800" value="45"></label>
+      <label><span data-i18n="f_nights">Nights</span>
+        <input id="nights" type="number" min="1" max="30" value="3"></label>
+      <label><span data-i18n="f_guests">Guests</span>
+        <input id="guests" type="number" min="1" max="12" value="2"></label>
+      <label><span data-i18n="f_adr">Nightly rate</span>
+        <input id="adr" type="number" min="0" max="600" value="100"></label>
+      <label><span data-i18n="f_deposit">Deposit</span>
+        <select id="deposit_type"></select></label>
+      <label><span data-i18n="f_segment">Market segment</span>
+        <select id="market_segment"></select></label>
+      <label><span data-i18n="f_requests">Special requests</span>
+        <input id="special_requests" type="number" min="0" max="5" value="0"></label>
+      <label><span data-i18n="f_prev">Earlier cancellations</span>
+        <input id="previous_cancellations" type="number" min="0" max="10" value="0"></label>
+    </div>
+    <p class="note" data-i18n="note">The model was trained on 78,703 bookings from 2015 and 2016 and tested on 40,687 from 2017, which it never saw while training. The score is a probability that this booking ends cancelled, not a judgement about the guest.</p>
+    <label class="check"><input id="repeated" type="checkbox"> <span data-i18n="f_repeat">Returning guest</span></label>
+  </section>
+
+  <aside class="verdict">
+    <div class="dial">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M12 108 A88 88 0 0 1 188 108" fill="none" stroke="rgba(232,220,198,.18)" stroke-width="12" stroke-linecap="round"/>
+        <path id="arc" d="M12 108 A88 88 0 0 1 188 108" fill="none" stroke="#E0A15C" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="276" stroke-dashoffset="276"/>
+      </svg>
+      <div class="figure"><b id="risk">—</b><i>%</i></div>
+    </div>
+    <p class="band" id="band" data-i18n="band_idle">Move the booking and the score follows</p>
+    <div class="drivers">
+      <h3 data-i18n="drivers_h">What drives it</h3>
+      <ul id="drivers"><li class="empty" data-i18n="drivers_empty">No single field is moving the score much</li></ul>
+    </div>
+    <p class="aside" id="aside"></p>
+  </aside>
+</main>
+
+<footer class="facts">
+  <div><b id="f_auc">—</b><span data-i18n="f_auc">ROC AUC on 2017</span></div>
+  <div><b id="f_prec">—</b><span data-i18n="f_prec">of the riskiest 10% cancelled</span></div>
+  <div><b id="f_lift">—</b><span data-i18n="f_lift">times the base rate</span></div>
+  <div><b id="f_nr">—</b><span data-i18n="f_nr">of "Non Refund" bookings cancel</span></div>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
